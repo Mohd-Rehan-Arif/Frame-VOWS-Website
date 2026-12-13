@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://frameandvows.example/sitemap.xml
