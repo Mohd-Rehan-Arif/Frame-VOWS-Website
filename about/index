@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — FRAME &amp; VOWS | Studio Philosophy &amp; Creative Team</title>
+  <meta
+    name="description"
+    content="Discover the studio philosophy, documentary approach, and fictional creative collective behind FRAME & VOWS, a luxury wedding photography studio showcase in Delhi NCR."
+  />
+  <meta property="og:title" content="About — FRAME & VOWS" />
+  <meta
+    property="og:description"
+    content="Studio philosophy, editorial storytelling approach, and the creative team behind FRAME & VOWS."
+  />
+  <meta property="og:type" content="website" />
+  <meta
+    property="og:image"
+    content="https://images.pexels.com/photos/30657776/pexels-photo-30657776.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/pages.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner reveal">
+          <span class="eyebrow">The Brand Story</span>
+          <h1 class="page-hero__title">Crafted For Quiet Permanence</h1>
+          <p class="page-hero__subtitle">
+            FRAME &amp; VOWS was envisioned as a quiet counterpoint to hurried wedding coverage—a Delhi NCR studio rooted in sincerity, light, and editorial restraint.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Philosophy -->
+    <section class="section">
+      <div class="container editorial-two-col">
+        <div class="reveal">
+          <span class="eyebrow">Studio Philosophy</span>
+          <h2 class="heading-lg">
+            Tradition Held Gently, <span class="italic-accent">Never</span> Staged.
+          </h2>
+        </div>
+
+        <div class="editorial-prose reveal">
+          <p>
+            An Indian wedding is a rare convergence of generations—grandmothers fastening heirloom bangles, cousins laughing through late-night sangeet rehearsals, and quiet breaths exchanged beneath the mandap. We believe those moments lose their truth the instant a camera tries to stage them.
+          </p>
+          <p>
+            Our philosophy begins with reverence for the people in the room. We arrive early to read the architecture and natural light, coordinate calmly with your family and planners, and give celebrations room to breathe so every frame feels lived-in rather than performed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Approach to Photography & Creative Storytelling -->
+    <section class="section section--beige-light">
+      <div class="container">
+        <div class="intro-split">
+          <div class="img-frame img-frame--landscape reveal">
+            <img
+              src="https://images.pexels.com/photos/30657776/pexels-photo-30657776.jpeg?auto=compress&cs=tinysrgb&w=1400"
+              alt="Photographer framing an authentic documentary portrait outdoors"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="reveal">
+            <span class="eyebrow">Approach &amp; Storytelling</span>
+            <h2 class="heading-lg">Editorial Eye Meets Documentary Patience</h2>
+            <div class="editorial-prose" style="margin-top: 1.35rem;">
+              <p>
+                <strong>Approach to Photography:</strong> We work predominantly with available light, fast prime lenses, and considered composition. When directing couple or bridal portraits, we offer gentle movement prompts rather than rigid poses—allowing posture, fabric, and expression to settle naturally.
+              </p>
+              <p>
+                <strong>Creative Storytelling:</strong> Every celebration is edited as a cohesive narrative sequence rather than disconnected highlights. From wide architectural context shots to tactile close-ups of mehendi, textiles, and rituals, each gallery and film reads like a curated visual monograph.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Introduction (Clearly Labelled Fictional Demo Profiles) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__intro">
+            <span class="eyebrow">The Collective</span>
+            <h2 class="heading-lg">Meet The Studio Team</h2>
+            <p>
+              Note: FRAME &amp; VOWS is a concept demonstration created by Vecturo. The profiles below are fictional demo personas designed to illustrate how a studio’s leadership can be presented.
+            </p>
+          </div>
+        </div>
+
+        <div class="team-grid" id="team-grid"></div>
+      </div>
+    </section>
+
+    <section id="final-cta"></section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { mountChrome } from '/assets/js/components.js';
+    import { initAnimations } from '/assets/js/animations.js';
+    import { TEAM_PROFILES } from '/assets/js/data.js';
+
+    mountChrome({ activePage: 'about', transparentHeader: false, showFinalCta: true });
+
+    const teamGrid = document.getElementById('team-grid');
+    if (teamGrid) {
+      teamGrid.innerHTML = TEAM_PROFILES.map(
+        (member) => `
+        <article class="team-card reveal">
+          <div class="img-frame img-frame--portrait">
+            <img src="${member.src}" alt="${member.alt}" loading="lazy" />
+          </div>
+          <span class="team-card__badge">${member.badge}</span>
+          <h3 class="team-card__name">${member.name}</h3>
+          <div class="team-card__role">${member.role}</div>
+          <p class="team-card__bio">${member.bio}</p>
+        </article>`
+      ).join('');
+    }
+
+    initAnimations();
+  </script>
+</body>
+</html>
