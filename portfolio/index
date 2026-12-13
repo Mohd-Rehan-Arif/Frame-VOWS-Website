@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — FRAME &amp; VOWS | Indian Wedding Photography &amp; Cinema</title>
+  <meta
+    name="description"
+    content="Explore the FRAME & VOWS portfolio of Indian weddings, pre-weddings, engagements, bridal portraits, and cinematic wedding films across Delhi NCR and destination venues."
+  />
+  <meta property="og:title" content="Portfolio — FRAME & VOWS" />
+  <meta
+    property="og:description"
+    content="Curated editorial galleries across Indian Weddings, Pre-Weddings, Engagements, Bridal Portraits, and Cinematic Films."
+  />
+  <meta property="og:type" content="website" />
+  <meta
+    property="og:image"
+    content="https://images.pexels.com/photos/33485963/pexels-photo-33485963.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/pages.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner reveal">
+          <span class="eyebrow">Curated Archive</span>
+          <h1 class="page-hero__title">Wedding Stories &amp; Editorial Frames</h1>
+          <p class="page-hero__subtitle">
+            Browse our photography and cinema stills by celebration chapter. Select any image to enter the full-screen viewer.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" id="portfolio-filters" role="group" aria-label="Filter portfolio by category"></div>
+        <p id="portfolio-count" style="font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-charcoal-subtle); margin-bottom: 1.75rem;"></p>
+        <div class="portfolio-masonry" id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <section id="final-cta"></section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { mountChrome } from '/assets/js/components.js';
+    import { initAnimations } from '/assets/js/animations.js';
+    import { initPortfolio } from '/assets/js/portfolio.js';
+
+    mountChrome({ activePage: 'portfolio', transparentHeader: false, showFinalCta: true });
+    initPortfolio();
+    initAnimations();
+  </script>
+</body>
+</html>
