@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — FRAME &amp; VOWS | Wedding Photography, Films &amp; Albums</title>
+  <meta
+    name="description"
+    content="Explore tailored Indian wedding photography, pre-wedding sessions, cinematic wedding films, engagement coverage, destination weddings, and handcrafted albums by FRAME & VOWS."
+  />
+  <meta property="og:title" content="Services — FRAME & VOWS" />
+  <meta
+    property="og:description"
+    content="Bespoke wedding photography, pre-wedding sessions, cinematic films, and archival albums across Delhi NCR and destination venues."
+  />
+  <meta property="og:type" content="website" />
+  <meta
+    property="og:image"
+    content="https://images.pexels.com/photos/36393387/pexels-photo-36393387.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/pages.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner reveal">
+          <span class="eyebrow">Offerings &amp; Craft</span>
+          <h1 class="page-hero__title">Bespoke Wedding Coverage</h1>
+          <p class="page-hero__subtitle">
+            Every Indian wedding carries its own cadence—from intimate home ceremonies in Delhi NCR to multi-day palace celebrations. Proposals are tailored after understanding your timeline, guest count, and visual priorities.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="services-nav-strip" aria-label="Service sections">
+      <div class="container" style="display: flex; flex-wrap: wrap; gap: 0.75rem 1.85rem;">
+        <a href="#wedding-photography">01 · Wedding Photography</a>
+        <a href="#pre-wedding-photography">02 · Pre-Wedding</a>
+        <a href="#cinematic-wedding-films">03 · Cinematic Films</a>
+        <a href="#engagement-photography">04 · Engagement</a>
+        <a href="#destination-weddings">05 · Destination Weddings</a>
+        <a href="#wedding-albums">06 · Wedding Albums</a>
+      </div>
+    </nav>
+
+    <div id="services-sections"></div>
+
+    <section id="final-cta"></section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { mountChrome } from '/assets/js/components.js';
+    import { initAnimations } from '/assets/js/animations.js';
+    import { SERVICES_LIST } from '/assets/js/data.js';
+
+    mountChrome({ activePage: 'services', transparentHeader: false, showFinalCta: true });
+
+    const container = document.getElementById('services-sections');
+    if (container) {
+      container.innerHTML = SERVICES_LIST.map(
+        (srv, idx) => `
+        <section id="${srv.id}" class="service-section ${idx % 2 === 1 ? 'section--beige-light' : ''}">
+          <div class="container">
+            <div class="service-block ${idx % 2 === 1 ? 'service-block--reverse' : ''} reveal">
+              <div class="service-block__media">
+                <div class="img-frame img-frame--landscape">
+                  <img src="${srv.src}" alt="${srv.alt}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
+                </div>
+              </div>
+
+              <div class="service-block__content">
+                <div class="service-block__num">${srv.num}</div>
+                <h2 class="service-block__title">${srv.title}</h2>
+                <p class="service-block__desc">${srv.description}</p>
+
+                <h3 class="service-block__includes-title">What Is Included</h3>
+                <ul class="service-block__list">
+                  ${srv.includes.map((point) => `<li>${point}</li>`).join('')}
+                </ul>
+
+                <a href="/contact/?service=${encodeURIComponent(srv.title)}" class="btn btn--primary">
+                  Enquire About ${srv.title}
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>`
+      ).join('');
+    }
+
+    initAnimations();
+  </script>
+</body>
+</html>
